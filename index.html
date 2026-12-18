@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прашалник за тип на кожа | Pura Perla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="quiz-page">
+    <div class="quiz-container" id="quiz-container">
+      <!-- Top Progress & Meta -->
+      <header class="quiz-header" id="quiz-header">
+        <div class="quiz-meta-row">
+          <span class="quiz-section-label" id="section-label"></span>
+          <span class="quiz-step-counter" id="step-counter">Прашање 1 од 15</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" id="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </header>
+
+      <!-- Question View -->
+      <section class="question-stage" id="question-stage" aria-live="polite">
+        <div class="question-heading-wrap">
+          <h1 class="question-title" id="question-title"></h1>
+          <p class="question-hint" id="question-hint" hidden>Можете да изберете повеќе одговори</p>
+        </div>
+
+        <div class="answers-grid" id="answers-grid"></div>
+
+        <nav class="quiz-nav" aria-label="Навигација низ прашалникот">
+          <button type="button" class="btn btn-secondary" id="btn-back">Назад</button>
+          <button type="button" class="btn btn-primary" id="btn-next" disabled>Следно</button>
+        </nav>
+      </section>
+
+      <!-- Result View -->
+      <section class="result-stage" id="result-stage" hidden>
+        <div class="result-badge">Резултат од анализата</div>
+        <h1 class="result-title" id="result-title"></h1>
+        <p class="result-summary" id="result-summary"></p>
+
+        <div class="result-details-grid" id="result-details-grid"></div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" id="btn-review">Прегледај одговори</button>
+          <button type="button" class="btn btn-primary" id="btn-restart">Започни од почеток</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
