@@ -1,449 +1,451 @@
-const QUESTIONS = [
-  {
-    id: 1,
-    section: "Запознај ја својата кожа",
-    question: "Како би го опишале вашиот тип на кожа?",
-    multi: false,
-    options: [
-      { label: "Нормална", image: "assets/images/q1_1.png" },
-      { label: "Сува", image: "assets/images/q1_2.png" },
-      { label: "Масна", image: "assets/images/q1_3.png" },
-      { label: "Комбинирана", image: "assets/images/q1_4.png" },
-      { label: "Не сум сигурен/сигурна", image: "assets/images/q1_5.png" }
-    ]
-  },
-  {
-    id: 2,
-    section: "Запознај ја својата кожа",
-    question: "Како се чувствува вашата кожа по миење на лицето?",
-    multi: false,
-    options: [
-      { label: "Затегната и сува", image: "assets/images/q2_1.png" },
-      { label: "Мека и комфорна", image: "assets/images/q2_2.png" },
-      { label: "Брзо станува мрсна", image: "assets/images/q2_3.png" },
-      { label: "Затегнатост на одредени делови", image: "assets/images/q2_4.png" }
-    ]
-  },
-  {
-    id: 3,
-    section: "Запознај ја својата кожа",
-    question: "Како би ја опишале чувствителноста на вашата кожа?",
-    multi: false,
-    options: [
-      { label: "Не е чувствителна", image: "assets/images/q3_1.png" },
-      { label: "Понекогаш реагира", image: "assets/images/q3_2.png" },
-      { label: "Често има црвенило или иритации", image: "assets/images/q3_3.png" },
-      { label: "Многу е чувствителна", image: "assets/images/q3_4.png" }
-    ]
-  },
-  {
-    id: 4,
-    section: "Што најмногу ве загрижува кај вашата кожа?",
-    question: "Кои се вашите главни проблеми со кожата?",
-    multi: true,
-    options: [
-      { label: "Акни", image: "assets/images/q4_1.png" },
-      { label: "Проширени пори", image: "assets/images/q4_2.png" },
-      { label: "Прекумерно лачење себум", image: "assets/images/q4_3.png" },
-      { label: "Дехидрираност", image: "assets/images/q4_4.png" },
-      { label: "Сувост и лупење", image: "assets/images/q4_5.png" },
-      { label: "Црвенило", image: "assets/images/q4_6.png" },
-      { label: "Пигментација", image: "assets/images/q4_7.png" },
-      { label: "Брчки", image: "assets/images/q4_8.png" },
-      { label: "Недостаток на сјај", image: "assets/images/q4_9.png" },
-      { label: "Дамки од стари акни", image: "assets/images/q4_10.png" }
-    ]
-  },
-  {
-    id: 5,
-    section: "Што најмногу ве загрижува кај вашата кожа?",
-    question: "Што најмногу сакате да подобрите кај вашата кожа?",
-    multi: false,
-    options: [
-      { label: "Хидратација", image: "assets/images/q5_1.png" },
-      { label: "Помалку неправилности", image: "assets/images/q5_2.png" },
-      { label: "Помалку мрсна кожа", image: "assets/images/q5_3.png" },
-      { label: "Помазна кожа", image: "assets/images/q5_4.png" },
-      { label: "Порамномерен тен", image: "assets/images/q5_5.png" },
-      { label: "Повеќе сјај", image: "assets/images/q5_6.png" }
-    ]
-  },
-  {
-    id: 6,
-    section: "Што најмногу ве загрижува кај вашата кожа?",
-    question: "Дали имате проблем со затнати пори и црнки?",
-    multi: false,
-    options: [
-      { label: "Многу често", image: "assets/images/q6_1.png" },
-      { label: "Повремено", image: "assets/images/q6_2.png" },
-      { label: "Само во Т-зоната", image: "assets/images/q6_3.png" },
-      { label: "Не", image: "assets/images/q6_4.png" }
-    ]
-  },
-  {
-    id: 7,
-    section: "Што најмногу ве загрижува кај вашата кожа?",
-    question: "Доколку имате акни, како би ги опишале?",
-    multi: false,
-    options: [
-      { label: "Црвени и болни", image: "assets/images/q7_1.png" },
-      { label: "Бели и невоспалени", image: "assets/images/q7_2.png" },
-      { label: "Немам акни", image: "assets/images/q7_3.png" }
-    ]
-  },
-  {
-    id: 8,
-    section: "Хидратација и заштита",
-    question: "Дали чувствувате дека вашата кожа е дехидрирана?",
-    multi: false,
-    options: [
-      { label: "Речиси постојано", image: "assets/images/q8_1.png" },
-      { label: "Повремено", image: "assets/images/q8_2.png" },
-      { label: "Само по миење", image: "assets/images/q8_3.png" },
-      { label: "Не", image: "assets/images/q8_4.png" }
-    ]
-  },
-  {
-    id: 9,
-    section: "Хидратација и заштита",
-    question: "Како реагира вашата кожа на временските промени?",
-    multi: false,
-    options: [
-      { label: "Се суши во зима", image: "assets/images/q9_1.png" },
-      { label: "Станува помасна во лето", image: "assets/images/q9_2.png" },
-      { label: "Се иритира од ветер и студ", image: "assets/images/q9_3.png" },
-      { label: "Нема значајни промени", image: "assets/images/q9_4.png" }
-    ]
-  },
-  {
-    id: 10,
-    section: "Хидратација и заштита",
-    question: "Дали секојдневно користите крема со SPF?",
-    multi: false,
-    options: [
-      { label: "Секој ден", image: "assets/images/q10_1.png" },
-      { label: "Само при изложување на сонце", image: "assets/images/q10_2.png" },
-      { label: "Повремено", image: "assets/images/q10_3.png" },
-      { label: "Не користам", image: "assets/images/q10_4.png" }
-    ]
-  },
-  {
-    id: 11,
-    section: "Возраст и цели на негата",
-    question: "Во која возрасна група припаѓате?",
-    multi: false,
-    options: [
-      { label: "Под 14", image: "assets/images/q11_1.png" },
-      { label: "14–20", image: "assets/images/q11_2.png" },
-      { label: "20–29", image: "assets/images/q11_3.png" },
-      { label: "30–39", image: "assets/images/q11_4.png" },
-      { label: "40–49", image: "assets/images/q11_5.png" },
-      { label: "50–59", image: "assets/images/q11_6.png" },
-      { label: "Над 60", image: "assets/images/q11_7.png" }
-    ]
-  },
-  {
-    id: 12,
-    section: "Возраст и цели на негата",
-    question: "Кој е вашиот главен приоритет во негата на кожата?",
-    multi: false,
-    options: [
-      { label: "Превенција", image: "assets/images/q12_1.png" },
-      { label: "Хидратација", image: "assets/images/q12_2.png" },
-      { label: "Контрола на акни", image: "assets/images/q12_3.png" },
-      { label: "Анти-ејџ", image: "assets/images/q12_4.png" },
-      { label: "Осветлување на тенот", image: "assets/images/q12_5.png" },
-      { label: "Смирување чувствителна кожа", image: "assets/images/q12_6.png" }
-    ]
-  },
-  {
-    id: 13,
-    section: "Вашите навики за нега",
-    question: "Колку чекори во негата на лицето практикувате моментално?",
-    multi: false,
-    options: [
-      { label: "Само миење", image: "assets/images/q13_1.png" },
-      { label: "Миење и крема", image: "assets/images/q13_2.png" },
-      { label: "Миење, серум и крема", image: "assets/images/q13_3.png" },
-      { label: "Целосна утринска и вечерна рутина", image: "assets/images/q13_4.png" }
-    ]
-  },
-  {
-    id: 14,
-    section: "Вашите навики за нега",
-    question: "Каква текстура на производи преферирате?",
-    multi: false,
-    options: [
-      { label: "Лесни гелови", image: "assets/images/q14_1.png" },
-      { label: "Свиленкасти серуми", image: "assets/images/q14_2.png" },
-      { label: "Богати креми", image: "assets/images/q14_3.png" },
-      { label: "Без посебна преференција", image: "assets/images/q14_4.png" }
-    ]
-  },
-  {
-    id: 15,
-    section: "Вашите навики за нега",
-    question: "Колку време сакате да посветувате на дневната нега?",
-    multi: false,
-    options: [
-      { label: "2–3 минути", image: "assets/images/q15_1.png" },
-      { label: "5 минути", image: "assets/images/q15_2.png" },
-      { label: "10 или повеќе минути", image: "assets/images/q15_3.png" }
-    ]
-  }
-];
+// Pura Perla – Clean Skin Ritual Advisor
 
-const SKIN_TYPE_PROFILES = {
-  normal: {
-    title: "Нормална / балансирана кожа",
-    description:
-      "Нема изразена сувост или прекумерно лачење себум; кожата е комфорна по миење."
-  },
-  dry: {
-    title: "Сува кожа",
-    description:
-      "Чувство на затегнатост; сувост и лупење; честа дехидрираност."
-  },
-  oily: {
-    title: "Масна кожа",
-    description:
-      "Брзо добива сјај; зголемено лачење себум; проширени пори и чести црнки."
-  },
-  combination: {
-    title: "Комбинирана кожа",
-    description:
-      "Масна Т-зона, а нормални или суви образи; различно чувство на кожата во различни делови."
-  }
+// In-memory state (never saved or sent anywhere)
+let currentQuestionIndex = 0;
+let answers = {};
+
+// Paste image paths or URLs here using "questionId:optionValue" from questions.js
+const OPTION_IMAGES = {
+  "skinType:normal": "https://skinandco.com/cdn/shop/collections/hf_20260720_090131_26e93b7c-4fcc-442d-b6a2-260e49888642.png?v=1784538224&width=2048",
+  "skinType:combination": "https://cdn.shopify.com/s/files/1/0012/1657/7656/files/girl-with-natural-skin-healthy-skin-combination-skin-means-lactic-acid-hyaluronic-acid-dry-skin-hyaluronic-acid.jpg?v=1715981833",
+  "skinType:dry": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc9CCUKFeG1_KPBAM9dopaAHHWuZ176Au7LTsR-qYmVA&s=10",
+  "skinType:oily": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEwVSgNJQVn6q6b-Vbg5ZF-QgmJiYqjaCdfkwAYJF_LABvNapOt9AmF9Zz&s=10",
+  "problems:acne": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSayrQLN7GBhPNE773CoHLqENr3maLWWT6UcRV_AHM7Gg&s=10",
+  "problems:dehydrated": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjYOzt61fVGKaIo_SPS697GyFK0YW4q-ugh13pg9AP-g&s=10",
+  "problems:pigment-spots": "https://www.epiphanydermatology.com/wp-content/uploads/2018/05/hyperpigmentation-treatment.jpg",
+  "problems:pores": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStZvXjO8iWxXf6978kOJ7zEmWXMl21eOD2ZSue1pJDA4qdQI8h-bGk9o7V&s=10",
+  "problems:fine-lines": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqLFQbnNmir-yceJnnFgzsBmXITYszdt11ou4M_AAafdfgokftHfRBu6s&s=10",
+  "problems:dry-peeling": "https://livdermatology.com/wp-content/uploads/2025/11/Screenshot-2025-11-18-at-2.00.14-pm.png",
+  "problems:sebum": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVllfZJPTJ5IDorel6Ru8YZfVXagtTVYz4X9SI2Uz6Nw&s=10",
+  "problems:redness": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4JLciAV2f73dM0i1UTZpr5axt4GO8EOj9wLmBRtygZA&s=10",
+  "problems:dull": "https://cdn.dermapure.com/Conditions/_436x436_crop_center-center_none_ns/350756/Concern_DullSkin_DarkCircles_hero.webp",
+  "problems:acne-marks": "https://www.london-dermatology-centre.co.uk/blog/wp-content/uploads/2025/03/Acne-1-1.webp"
+};
+// Paste custom text for text-only cards here (leave empty to use option.label from questions.js)
+const OPTION_TEXTS = {
+  // "questionId:optionValue": { title: "", description: "" }
 };
 
-const state = {
-  currentIndex: 0,
-  answers: {} // { [questionId]: string | string[] }
-};
+// Screen elements
+const welcomeScreen = document.getElementById("welcome-screen");
+const questionScreen = document.getElementById("question-screen");
+const resultScreen = document.getElementById("result-screen");
 
-const el = {
-  quizHeader: document.getElementById("quiz-header"),
-  sectionLabel: document.getElementById("section-label"),
-  stepCounter: document.getElementById("step-counter"),
-  progressTrack: document.getElementById("progress-track"),
-  progressFill: document.getElementById("progress-fill"),
-  questionStage: document.getElementById("question-stage"),
-  questionTitle: document.getElementById("question-title"),
-  questionHint: document.getElementById("question-hint"),
-  answersGrid: document.getElementById("answers-grid"),
-  btnBack: document.getElementById("btn-back"),
-  btnNext: document.getElementById("btn-next"),
-  resultStage: document.getElementById("result-stage"),
-  resultTitle: document.getElementById("result-title"),
-  resultSummary: document.getElementById("result-summary"),
-  resultDetailsGrid: document.getElementById("result-details-grid"),
-  btnReview: document.getElementById("btn-review"),
-  btnRestart: document.getElementById("btn-restart")
-};
+// Question screen elements
+const progressText = document.getElementById("progress-text");
+const questionGroup = document.getElementById("question-group");
+const progressBar = document.getElementById("progress-bar");
+const questionText = document.getElementById("question-text");
+const questionHint = document.getElementById("question-hint");
+const optionsContainer = document.getElementById("options-container");
+const errorMessage = document.getElementById("error-message");
+const backBtn = document.getElementById("back-btn");
+const nextBtn = document.getElementById("next-btn");
 
-function getGridClass(count) {
-  if (count === 3 || count === 6) return "cols-3";
-  if (count === 5) return "cols-5";
-  return "cols-4";
+// Result screen elements
+const resultTitle = document.getElementById("result-title");
+const resultSubtitle = document.getElementById("result-subtitle");
+const productsContainer = document.getElementById("products-container");
+const missingNote = document.getElementById("missing-note");
+
+// Action buttons
+const startBtn = document.getElementById("start-btn");
+const restartBtn = document.getElementById("restart-btn");
+
+// Replay the gentle fade/slide entrance animation on an element
+function replayStepAnimation(element) {
+  element.classList.remove("step-enter");
+  void element.offsetWidth;
+  element.classList.add("step-enter");
 }
 
-function isOptionSelected(question, label) {
-  const saved = state.answers[question.id];
-  if (question.multi) {
-    return Array.isArray(saved) && saved.includes(label);
+// Show one screen and hide the other two
+function showScreen(screenName) {
+  welcomeScreen.classList.add("hidden");
+  questionScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+
+  if (screenName === "welcome") {
+    welcomeScreen.classList.remove("hidden");
+    replayStepAnimation(welcomeScreen);
+  } else if (screenName === "question") {
+    questionScreen.classList.remove("hidden");
+    replayStepAnimation(questionScreen);
+  } else if (screenName === "result") {
+    resultScreen.classList.remove("hidden");
+    replayStepAnimation(resultScreen);
   }
-  return saved === label;
 }
 
-function hasAnswerForCurrent() {
-  const q = QUESTIONS[state.currentIndex];
-  const saved = state.answers[q.id];
-  if (q.multi) {
-    return Array.isArray(saved) && saved.length > 0;
+// Show a validation error message under the options
+function showError(message) {
+  errorMessage.textContent = message;
+  errorMessage.classList.remove("hidden");
+}
+
+// Clear and hide the validation error message
+function clearError() {
+  errorMessage.textContent = "";
+  errorMessage.classList.add("hidden");
+}
+
+// Check if an option value is currently selected for a question
+function isOptionSelected(question, value) {
+  const current = answers[question.id];
+  if (question.multiple) {
+    return Array.isArray(current) && current.includes(value);
   }
-  return typeof saved === "string" && saved.length > 0;
+  return current === value;
 }
 
-function toggleAnswer(question, label) {
-  if (question.multi) {
-    const current = Array.isArray(state.answers[question.id])
-      ? [...state.answers[question.id]]
-      : [];
-    const idx = current.indexOf(label);
-    if (idx === -1) {
-      current.push(label);
+// Save or toggle the user's answer for a question
+function selectOption(question, value) {
+  if (question.multiple) {
+    const current = Array.isArray(answers[question.id]) ? answers[question.id] : [];
+    if (current.includes(value)) {
+      answers[question.id] = current.filter(item => item !== value);
     } else {
-      current.splice(idx, 1);
+      answers[question.id] = [...current, value];
     }
-    state.answers[question.id] = current;
   } else {
-    state.answers[question.id] = label;
+    answers[question.id] = value;
   }
-  renderQuestion();
+
+  clearError();
+  updateSelectedButtons(question);
 }
 
+// Update the visual selected state on all option buttons
+function updateSelectedButtons(question) {
+  const buttons = optionsContainer.querySelectorAll(".option-btn");
+  buttons.forEach(btn => {
+    const value = btn.dataset.value;
+    if (isOptionSelected(question, value)) {
+      btn.classList.add("selected");
+      btn.setAttribute("aria-pressed", "true");
+    } else {
+      btn.classList.remove("selected");
+      btn.setAttribute("aria-pressed", "false");
+    }
+  });
+}
+
+// Render the current question and its answer options
 function renderQuestion() {
-  const q = QUESTIONS[state.currentIndex];
+  const question = QUESTIONS[currentQuestionIndex];
+  const number = currentQuestionIndex + 1;
   const total = QUESTIONS.length;
-  const step = state.currentIndex + 1;
+  const percent = Math.round((number / total) * 100);
 
-  el.quizHeader.hidden = false;
-  el.questionStage.hidden = false;
-  el.resultStage.hidden = true;
+  progressText.textContent = `Прашање ${number} од ${total}`;
+  questionGroup.textContent = question.group;
+  progressBar.style.width = `${percent}%`;
+  questionText.textContent = question.text;
 
-  el.sectionLabel.textContent = q.section;
-  el.stepCounter.textContent = `Прашање ${step} од ${total}`;
-  el.progressTrack.setAttribute("aria-valuenow", String(step));
-  el.progressFill.style.width = `${(step / total) * 100}%`;
+  if (question.multiple) {
+    questionHint.classList.remove("hidden");
+  } else {
+    questionHint.classList.add("hidden");
+  }
 
-  el.questionTitle.textContent = q.question;
-  el.questionHint.hidden = !q.multi;
+  optionsContainer.textContent = "";
+  question.options.forEach(option => {
+    const key = `${question.id}:${option.value}`;
+    const imageSrc = OPTION_IMAGES[key] || option.image || "";
+    const customText = OPTION_TEXTS[key] || {};
 
-  el.answersGrid.className = `answers-grid ${getGridClass(q.options.length)}`;
-  el.answersGrid.innerHTML = "";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.value = option.value;
 
-  q.options.forEach((opt) => {
-    const selected = isOptionSelected(q, opt.label);
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = `answer-card${selected ? " is-selected" : ""}`;
-    card.setAttribute("role", q.multi ? "checkbox" : "radio");
-    card.setAttribute("aria-checked", String(selected));
+    if (imageSrc) {
+      btn.className = "option-btn option-card-image";
 
-    card.innerHTML = `
-      <div class="answer-image-wrap">
-        <img class="answer-image" src="${opt.image}" alt="${opt.label}" loading="eager" />
-        <span class="answer-check" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        </span>
-      </div>
-      <span class="answer-text">${opt.label}</span>
-    `;
+      const img = document.createElement("img");
+      img.className = "option-image";
+      img.src = imageSrc;
+      img.alt = option.label;
+      btn.appendChild(img);
 
-    card.addEventListener("click", () => toggleAnswer(q, opt.label));
-    el.answersGrid.appendChild(card);
+      const label = document.createElement("span");
+      label.className = "option-label";
+      label.textContent = option.label;
+      btn.appendChild(label);
+    } else {
+      btn.className = "option-btn option-card-text";
+
+      const title = document.createElement("span");
+      title.className = "option-title";
+      title.textContent = customText.title || option.label;
+      btn.appendChild(title);
+
+      if (customText.description) {
+        const description = document.createElement("span");
+        description.className = "option-description";
+        description.textContent = customText.description;
+        btn.appendChild(description);
+      }
+    }
+
+    btn.addEventListener("click", () => selectOption(question, option.value));
+    optionsContainer.appendChild(btn);
   });
 
-  el.btnBack.disabled = state.currentIndex === 0;
-  el.btnNext.disabled = !hasAnswerForCurrent();
-  el.btnNext.textContent = step === total ? "Види резултат" : "Следно";
+  updateSelectedButtons(question);
+  clearError();
+
+  backBtn.disabled = currentQuestionIndex === 0;
+  nextBtn.textContent = currentQuestionIndex === total - 1 ? "Прикажи рутина" : "Следно";
+
+  replayStepAnimation(questionText);
+  replayStepAnimation(optionsContainer);
 }
 
-function classifySkinType() {
-  const scores = { normal: 0, dry: 0, oily: 0, combination: 0 };
-  const a = state.answers;
-
-  // Q1: Self-reported type
-  if (a[1] === "Нормална") scores.normal += 2;
-  if (a[1] === "Сува") scores.dry += 2;
-  if (a[1] === "Масна") scores.oily += 2;
-  if (a[1] === "Комбинирана") scores.combination += 2;
-
-  // Q2: Feel after washing
-  if (a[2] === "Мека и комфорна") scores.normal += 3;
-  if (a[2] === "Затегната и сува") scores.dry += 3;
-  if (a[2] === "Брзо станува мрсна") scores.oily += 3;
-  if (a[2] === "Затегнатост на одредени делови") scores.combination += 3;
-
-  // Q4: Main skin concerns (multi)
-  const q4 = Array.isArray(a[4]) ? a[4] : [];
-  if (q4.includes("Прекумерно лачење себум")) scores.oily += 2;
-  if (q4.includes("Проширени пори")) scores.oily += 1.5;
-  if (q4.includes("Акни")) scores.oily += 1;
-  if (q4.includes("Сувост и лупење")) scores.dry += 2.5;
-  if (q4.includes("Дехидрираност")) scores.dry += 1.5;
-
-  // Q5: What to improve
-  if (a[5] === "Хидратација") scores.dry += 1.5;
-  if (a[5] === "Помалку мрсна кожа") scores.oily += 2;
-
-  // Q6: Clogged pores and blackheads
-  if (a[6] === "Многу често") scores.oily += 2.5;
-  if (a[6] === "Само во Т-зоната") scores.combination += 3;
-  if (a[6] === "Повремено") scores.combination += 1;
-  if (a[6] === "Не") scores.normal += 1.5;
-
-  // Q8: Dehydrated feeling
-  if (a[8] === "Речиси постојано") scores.dry += 2;
-  if (a[8] === "Само по миење") scores.dry += 1;
-  if (a[8] === "Не") scores.normal += 1;
-
-  // Q9: Weather reaction
-  if (a[9] === "Се суши во зима") scores.dry += 1.5;
-  if (a[9] === "Станува помасна во лето") {
-    scores.oily += 1;
-    scores.combination += 1;
+// Check whether the user answered the given question
+function hasAnswer(question) {
+  const current = answers[question.id];
+  if (question.multiple) {
+    return Array.isArray(current) && current.length > 0;
   }
-  if (a[9] === "Нема значајни промени") scores.normal += 1.5;
-
-  const sorted = Object.entries(scores).sort((x, y) => y[1] - x[1]);
-  return SKIN_TYPE_PROFILES[sorted[0][0]];
+  return Boolean(current);
 }
 
-function renderResult() {
-  const profile = classifySkinType();
-  const a = state.answers;
-  const q4List = Array.isArray(a[4]) && a[4].length ? a[4].join(", ") : "—";
+// Convert customer answers into true/false flags from rules.js
+function getFlags(customerAnswers) {
+  const data = customerAnswers || {};
+  const problems = Array.isArray(data.problems) ? data.problems : [];
 
-  el.quizHeader.hidden = true;
-  el.questionStage.hidden = true;
-  el.resultStage.hidden = false;
-
-  el.resultTitle.textContent = profile.title;
-  el.resultSummary.textContent = profile.description;
-
-  const details = [
-    { label: "Чувствителност", value: a[3] || "—" },
-    { label: "Главни проблеми", value: q4List },
-    { label: "Главен приоритет", value: a[12] || "—" },
-    { label: "Дневна SPF заштита", value: a[10] || "—" },
-    { label: "Преферирана текстура", value: a[14] || "—" },
-    { label: "Време за дневна нега", value: a[15] || "—" }
-  ];
-
-  el.resultDetailsGrid.innerHTML = details
-    .map(
-      (item) => `
-      <div class="result-detail-card">
-        <div class="result-detail-label">${item.label}</div>
-        <div class="result-detail-value">${item.value}</div>
-      </div>
-    `
-    )
-    .join("");
+  return {
+    oily: data.skinType === "oily",
+    dry: data.skinType === "dry",
+    tight: data.afterWash === "tight" || data.afterWash === "partly-tight",
+    sensitive: data.sensitivity === "often" || data.sensitivity === "very",
+    pores: problems.includes("pores"),
+    peeling: problems.includes("dry-peeling"),
+    spots: problems.includes("pigment-spots") || problems.includes("acne-marks"),
+    blackheads: Boolean(data.blackheads) && data.blackheads !== "no",
+    acneRed: data.acne === "red",
+    acneWhiteOrNone: data.acne === "white" || data.acne === "none",
+    anyAcne: problems.includes("acne") || (Boolean(data.acne) && data.acne !== "none"),
+    under14: data.age === "under-14",
+    over20: Boolean(data.age) && data.age !== "under-14" && data.age !== "14-20",
+    shortRoutine: data.routineTime === "2-3-min",
+    longRoutine: data.routineTime === "10-min"
+  };
 }
 
-el.btnBack.addEventListener("click", () => {
-  if (state.currentIndex > 0) {
-    state.currentIndex -= 1;
-    renderQuestion();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+// Return the first matching routine set, or BASIC_ROUTINE as fallback
+function getRoutine(customerAnswers) {
+  if (customerAnswers && customerAnswers.skinType === "normal") {
+    return BASIC_ROUTINE;
   }
-});
 
-el.btnNext.addEventListener("click", () => {
-  if (!hasAnswerForCurrent()) return;
-  if (state.currentIndex < QUESTIONS.length - 1) {
-    state.currentIndex += 1;
-    renderQuestion();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const flags = getFlags(customerAnswers);
+  const match = ROUTINE_SETS.find(set => {
+    const needsMet = set.needs.every(flag => flags[flag] === true);
+    const mustNotMet = set.mustNot.every(flag => flags[flag] === false);
+    return needsMet && mustNotMet;
+  });
+
+  return match || BASIC_ROUTINE;
+}
+
+// Look up real product objects from PRODUCTS for a routine
+function getRoutineProducts(routine) {
+  return routine.products
+    .map(id => PRODUCTS.find(product => product.id === id))
+    .filter(product => Boolean(product));
+}
+
+// Build a single product card element safely
+function createProductCard(product) {
+  const card = document.createElement("article");
+  card.className = "product-card";
+
+  if (product.image) {
+    const img = document.createElement("img");
+    img.className = "product-image";
+    img.src = product.image;
+    img.alt = product.name;
+    img.loading = "lazy";
+    card.appendChild(img);
+  }
+
+  const header = document.createElement("div");
+  header.className = "product-header";
+
+  const name = document.createElement("h3");
+  name.className = "product-name";
+  name.textContent = product.name;
+  header.appendChild(name);
+
+  if (product.inStock === false) {
+    const badge = document.createElement("span");
+    badge.className = "stock-badge";
+    badge.textContent = "Нема на залиха";
+    header.appendChild(badge);
+  }
+
+  card.appendChild(header);
+
+  const collection = document.createElement("p");
+  collection.className = "product-collection";
+  collection.textContent = `Колекција: ${product.collection}`;
+  card.appendChild(collection);
+
+  const meta = document.createElement("div");
+  meta.className = "product-meta";
+
+  const link = document.createElement("a");
+  link.className = "product-link";
+  link.href = product.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Погледни на puraperla.mk";
+  meta.appendChild(link);
+
+  card.appendChild(meta);
+  return card;
+}
+
+// Render the result screen for the chosen routine
+function renderResults(routine) {
+  if (routine.id === "basic") {
+    resultTitle.textContent = "Основна рутина";
+    if (answers.skinType === "normal") {
+      resultSubtitle.textContent =
+        "Вашата кожа е нормална, па затоа ви ја препорачуваме нашата основна рутина за секојдневна нега.";
+    } else {
+      resultSubtitle.textContent =
+        "Според вашите одговори, ви ја препорачуваме нашата основна рутина за секојдневна нега.";
+    }
   } else {
-    renderResult();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    resultTitle.textContent = `Препорачан сет бр. ${routine.id}`;
+    resultSubtitle.textContent =
+      "Рутина составена според вашите одговори за потребите на вашата кожа.";
   }
-});
 
-el.btnReview.addEventListener("click", () => {
-  state.currentIndex = 0;
+  productsContainer.textContent = "";
+  const products = getRoutineProducts(routine);
+  products.forEach(product => {
+    productsContainer.appendChild(createProductCard(product));
+  });
+
+  if (Array.isArray(routine.missing) && routine.missing.length > 0) {
+    missingNote.textContent =
+      `Напомена: следните производи сè уште не се достапни во онлајн продавницата: ${routine.missing.join(", ")}.`;
+    missingNote.classList.remove("hidden");
+  } else {
+    missingNote.textContent = "";
+    missingNote.classList.add("hidden");
+  }
+
+  showScreen("result");
+}
+
+// Start the questionnaire from the first question
+function startQuiz() {
+  currentQuestionIndex = 0;
+  answers = {};
   renderQuestion();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+  showScreen("question");
+}
 
-el.btnRestart.addEventListener("click", () => {
-  state.currentIndex = 0;
-  state.answers = {};
-  renderQuestion();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+// Return the final routine early if no remaining question can change it, or null
+function getDecidedRoutine(customerAnswers, questionIndex) {
+  if (customerAnswers.skinType === "normal") {
+    return BASIC_ROUTINE;
+  }
 
-renderQuestion();
+  const remaining = new Set(
+    QUESTIONS.slice(questionIndex + 1).map(question => question.id)
+  );
+  const currentFlags = getFlags(customerAnswers);
+  const canChange = {
+    oily: remaining.has("skinType"),
+    dry: remaining.has("skinType"),
+    tight: remaining.has("afterWash"),
+    sensitive: remaining.has("sensitivity"),
+    pores: remaining.has("problems"),
+    peeling: remaining.has("problems"),
+    spots: remaining.has("problems"),
+    blackheads: remaining.has("blackheads"),
+    acneRed: remaining.has("acne"),
+    acneWhiteOrNone: remaining.has("acne"),
+    anyAcne: remaining.has("problems") || remaining.has("acne"),
+    under14: remaining.has("age"),
+    over20: remaining.has("age"),
+    shortRoutine: remaining.has("routineTime"),
+    longRoutine: remaining.has("routineTime")
+  };
+
+  const minFlag = flag => currentFlags[flag];
+  const maxFlag = flag => currentFlags[flag] || canChange[flag];
+
+  let hasEarlierPossible = false;
+  for (const set of ROUTINE_SETS) {
+    const possible =
+      set.needs.every(flag => maxFlag(flag)) &&
+      set.mustNot.every(flag => !minFlag(flag));
+
+    if (!possible) {
+      continue;
+    }
+
+    const guaranteed =
+      set.needs.every(flag => minFlag(flag)) &&
+      set.mustNot.every(flag => !maxFlag(flag));
+
+    if (!hasEarlierPossible && guaranteed) {
+      return set;
+    }
+    hasEarlierPossible = true;
+  }
+
+  // No routine set can possibly match anymore, so BASIC_ROUTINE is guaranteed
+  return hasEarlierPossible ? null : BASIC_ROUTINE;
+}
+
+// Handle Next button: validate, stop early once decided, or advance
+function handleNext() {
+  const question = QUESTIONS[currentQuestionIndex];
+
+  if (!hasAnswer(question)) {
+    showError("Ве молиме изберете барем еден одговор пред да продолжите.");
+    return;
+  }
+
+  const decidedRoutine = getDecidedRoutine(answers, currentQuestionIndex);
+  if (decidedRoutine) {
+    renderResults(decidedRoutine);
+    return;
+  }
+
+  if (currentQuestionIndex < QUESTIONS.length - 1) {
+    currentQuestionIndex += 1;
+    renderQuestion();
+  } else {
+    renderResults(getRoutine(answers));
+  }
+}
+
+// Handle Back button navigation
+function handleBack() {
+  if (currentQuestionIndex > 0) {
+    currentQuestionIndex -= 1;
+    renderQuestion();
+  }
+}
+
+// Reset state and return to the welcome screen
+function handleRestart() {
+  currentQuestionIndex = 0;
+  answers = {};
+  showScreen("welcome");
+}
+
+// Connect button event listeners
+startBtn.addEventListener("click", startQuiz);
+nextBtn.addEventListener("click", handleNext);
+backBtn.addEventListener("click", handleBack);
+restartBtn.addEventListener("click", handleRestart);

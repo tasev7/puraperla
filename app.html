@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pura Perla – Советник за нега на кожа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <p class="brand">Pura Perla</p>
+      <p class="brand-subtitle">Советник за природна нега на кожа</p>
+    </header>
+
+    <main class="app-main">
+      <!-- Screen 1: Welcome -->
+      <section id="welcome-screen" class="screen card">
+        <h1>Откријте ја вашата идеална рутина за нега</h1>
+        <p class="lead">
+          Одговорете на неколку кратки прашања за вашата кожа и добијте
+          препорака од вистински производи на Pura Perla.
+        </p>
+        <p class="privacy-note">
+          Вашите одговори не се зачувуваат и не се испраќаат никаде.
+        </p>
+        <button id="start-btn" type="button" class="btn btn-primary">
+          Започни
+        </button>
+      </section>
+
+      <!-- Screen 2: Questionnaire -->
+      <section id="question-screen" class="screen card hidden" aria-live="polite">
+        <div class="progress-wrapper">
+          <div class="progress-meta">
+            <span id="progress-text">Прашање 1 од 16</span>
+            <span id="question-group" class="question-group">За вас</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+        <p id="question-hint" class="question-hint hidden">
+          Можете да изберете повеќе одговори.
+        </p>
+
+        <div id="options-container" class="options-list"></div>
+
+        <p id="error-message" class="error-message hidden" role="alert"></p>
+
+        <div class="nav-buttons">
+          <button id="back-btn" type="button" class="btn btn-secondary">
+            Назад
+          </button>
+          <button id="next-btn" type="button" class="btn btn-primary">
+            Следно
+          </button>
+        </div>
+      </section>
+
+      <!-- Screen 3: Results -->
+      <section id="result-screen" class="screen card hidden" aria-live="polite">
+        <p class="result-label">Вашата препорачана рутина</p>
+        <h2 id="result-title" class="result-title"></h2>
+        <p id="result-subtitle" class="result-subtitle"></p>
+
+        <div id="products-container" class="products-list"></div>
+
+        <p id="missing-note" class="missing-note hidden"></p>
+
+        <aside class="disclaimer" aria-label="Напомена">
+          <p>
+            Овој советник дава општи предлози за нега, не медицински совет.
+            За проблеми со кожата, консултирајте дерматолог.
+          </p>
+        </aside>
+
+        <button id="restart-btn" type="button" class="btn btn-secondary">
+          Започни повторно
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Pura Perla – Природна козметика, Скопје</p>
+    </footer>
+  </div>
+
+  <!-- Load data files first, then app.js last -->
+  <script src="products.js"></script>
+  <script src="questions.js"></script>
+  <script src="rules.js"></script>
+  <script src="data.js"></script>
+  <script src="test-cases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
